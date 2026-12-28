@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-space="rips">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linje web browser</title>
+<meta name="claude:search" content="Landing page for Linje, a web browser for Mac drawn with one thick line on one loud color. The page behaves like the browser: its menu is a row of tabs and the line bends around the open one. Visitors repaint it in five colors, play with the line, ask a sample page a question and drop widgets on a shelf.">
+<meta name="description" content="Linje is a web browser for Mac, drawn with one line. Spaces with their own logins, questions about the page you're on, and widgets made by your AI.">
+<link rel="canonical" href="https://linje.williambgronsberg.no/">
+<meta property="og:type" content="website"><meta property="og:title" content="Linje, a web browser drawn with one line">
+<meta property="og:description" content="Spaces with their own logins, questions about the page you're on, and widgets made by your AI.">
+<meta property="og:url" content="https://linje.williambgronsberg.no/"><meta property="og:image" content="https://linje.williambgronsberg.no/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(fonts/latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(var(--p),var(--d));--ink:light-dark(var(--d),var(--p));--line:light-dark(var(--l),var(--n));--on:light-dark(#fff,var(--d));--sheet:light-dark(color-mix(in srgb,var(--p) 22%,#fff),color-mix(in srgb,var(--d) 86%,#fff));--soft:color-mix(in srgb,var(--ink) 10%,var(--bg));
+--draw:cubic-bezier(.65,0,.35,1);--glide:cubic-bezier(.3,1.35,.5,1);--out:cubic-bezier(.2,0,0,1);--gut:max(5vw,20px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-space=rips]{--p:#FFC2DD;--d:#43081C;--l:#E0220A;--n:#FF5A3D}[data-space=smor]{--p:#FFDF5E;--d:#33210A;--l:#6A2CF5;--n:#B39BFF}[data-space=fjord]{--p:#B2D3FF;--d:#0A1F4D;--l:#D42C00;--n:#FF7A4D}[data-space=mynte]{--p:#A6EBC6;--d:#06352A;--l:#C4107A;--n:#FF7CC0}[data-space=syrin]{--p:#D5C3FF;--d:#280F57;--l:#00694B;--n:#4FE0AE}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Familjen Grotesk",ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(34px,5.2vw,52px);line-height:1.02;letter-spacing:-.035em;max-width:17ch;text-wrap:balance}h3{font-size:22px;line-height:1.15;letter-spacing:-.015em}p{max-width:56ch}a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+section{padding:clamp(72px,9vw,130px) var(--gut)}.in{max-width:1240px;margin:auto}.lead{font-size:clamp(18px,1.7vw,21px);margin-top:18px}.small{font-size:15px}
+.pill{display:inline-grid;place-items:center;min-height:46px;padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 2px currentColor;font-weight:600;text-decoration:none}.pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}.go{background:var(--line);color:var(--on);box-shadow:none}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.s{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}.flip{background:var(--ink);color:var(--bg);--line:light-dark(var(--n),var(--l));--on:light-dark(var(--d),#fff)}.flip .pill[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:sticky;top:0;z-index:9;height:52px;background:var(--bg);display:flex;align-items:end;padding:0 14px}
+.dots{display:flex}.dots button{width:30px;height:44px;display:grid;place-items:center}.dots i{width:9px;height:9px;border-radius:50%;background:var(--p);box-shadow:0 0 0 1.5px var(--ink)}:root .dots button{--ink:inherit}.dots [aria-pressed=true] i{width:15px;height:15px;background:var(--l)}
+#bar nav{display:flex;flex:1;margin-left:16px}#bar a{flex:0 1 164px;height:42px;display:flex;align-items:center;gap:9px;padding:0 20px;font-size:16px;text-decoration:none;white-space:nowrap}#bar a.on{font-weight:700}#bar a svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#bar a:focus-visible{outline-offset:-4px;border-radius:12px}
+#rail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#rail path{fill:none;stroke:var(--line);stroke-width:4;stroke-linejoin:round}#rail .pulse{stroke:var(--ink);stroke-dasharray:14 200;stroke-dashoffset:14;opacity:0}#rail.busy .pulse{opacity:1;animation:pulse .9s linear}@keyframes pulse{to{stroke-dashoffset:-100}}
+@media(max-width:1020px){#bar a{padding:0 14px}#bar a:not(.on) span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}#bar a:not(.on){flex:0 0 48px}}
+@media(max-width:620px){#bar{padding:0 6px}#bar .dots{display:none}#bar nav{margin:0;justify-content:space-between}#bar a:not(.on){flex:0 1 46px;padding:0;justify-content:center}#bar a.on{flex:none;padding:0 18px}}
+</style>
+<header id="bar"><div class="dots" role="group" aria-label="Color of the page"></div><nav aria-label="Tabs"></nav><svg id="rail" aria-hidden="true"><path/><path class="pulse" pathLength="100"/></svg></header>
+
+<main>
+<style>
+#top{min-height:calc(min(100svh,940px) - 52px);display:flex;flex-direction:column;justify-content:space-between;padding-block:12px clamp(32px,5vw,60px)}#top .in{width:100%}
+#mark{display:block;width:100%;flex:1;min-height:210px;overflow:visible}#mark path{stroke-width:42;animation:draw 2.2s var(--draw) both}#mark circle{fill:var(--ink);animation:hop .5s 1.25s var(--glide) both;transform-box:fill-box;transform-origin:center}#mark circle+circle{animation-delay:1.5s}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes hop{from{transform:translateY(60px) scale(0)}}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px 60px;align-items:end}@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="top" data-tab="Linje">
+<svg id="mark" viewBox="130 20 840 420" role="img" aria-label="Linje"><path class="s" pathLength="1" stroke-dasharray="1" d="M-900 300H150C260 300 305 205 305 125C305 78 287 56 260 56C230 56 217 84 217 124V240C217 280 237 300 272 300C335 300 372 250 372 182V250C372 285 388 300 414 300C452 300 474 255 474 182V300V246C474 204 502 178 542 178C582 178 606 204 606 246V256C606 286 622 300 648 300C690 300 712 250 712 182V338C712 382 692 404 660 404C630 404 614 384 626 362C644 330 722 322 792 292C846 268 884 250 884 215C884 188 864 174 838 174C798 174 776 206 776 240C776 280 802 300 842 300H2200"/><circle cx="372" cy="100" r="27"/><circle cx="712" cy="100" r="27"/></svg>
+<div class="in two"><h1>A web browser drawn with one line</h1><div><p>Linje is a browser for Mac. One thick line holds your tabs, shows when a page is loading and tells you when something breaks. This page works the same way, so press a tab.</p><div class="row"><a class="pill go" id="cta" href="#get">Coming soon for Mac</a><a class="pill" href="#line">See what it does</a></div></div></div>
+</section>
+
+<style>
+#line{padding-block:clamp(56px,6vw,84px)}#line svg{display:block;width:calc(100% + 2*var(--gut));margin:clamp(20px,4vw,50px) calc(-1*var(--gut));height:clamp(150px,min(24vw,34svh),300px)}#line .s{stroke-width:20;vector-effect:non-scaling-stroke}@media(max-width:620px){#line .s{stroke-width:12}}#say{margin-top:20px;min-height:3em;font-size:21px}
+</style>
+<section id="line" class="flip" data-tab="The line"><div class="in" style="max-width:none">
+<div class="in"><h2>You always know what the page is up to</h2><p class="lead">Other browsers use spinners, badges and progress bars. Linje has one line, and it changes shape.</p></div>
+<svg viewBox="0 0 1000 240" preserveAspectRatio="none" role="img" aria-label="The line, in the shape chosen below"><path id="live" class="s"/></svg>
+<div class="in"><div class="row" id="shapes" style="margin:0"></div><p id="say" aria-live="polite"></p></div>
+</div></section>
+
+<style>
+#spaces{padding-inline:0;padding-bottom:0}#spaces .in{padding-inline:var(--gut);max-width:calc(1240px + 10vw)}
+#fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:48px}#fields button{background:var(--p);color:var(--d);text-align:start;padding:28px 22px;min-height:460px;display:flex;flex-direction:column;transition:padding .3s var(--out);overflow:hidden}#fields button:hover,#fields [aria-pressed=true]{padding-top:52px}#fields b{font-size:30px;line-height:1.1;letter-spacing:-.02em}#fields svg{width:calc(100% + 44px);margin:auto -22px;overflow:visible;flex:none}#fields path{fill:none;stroke:var(--l);stroke-width:16;stroke-linejoin:round}#fields button:focus-visible{outline-offset:-7px;outline-color:var(--d)}#fields small{font-size:16px;line-height:1.4}
+@media(max-width:900px){#fields{grid-template-columns:minmax(0,1fr)}#fields button,#fields button:hover,#fields [aria-pressed=true]{min-height:0;padding:16px var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}#fields svg{grid-area:1/2/3;margin:0;width:calc(100% + var(--gut))}}
+</style>
+<section id="spaces" data-tab="Spaces"><div class="in two"><h2>Work and home stay in separate rooms</h2><p class="lead">A space has its own color, its own tabs and its own logins. You can be signed in as two different people without signing out of either. Pick a color to paint this page.</p></div><div id="fields"></div></section>
+
+<style>
+.win{margin-top:48px;background:var(--bg);color:var(--ink);border-radius:20px;overflow:hidden;--line:light-dark(var(--l),var(--n));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,372px);position:relative}.win .strip{grid-column:1/-1;position:relative;height:50px;display:flex;align-items:end;font-size:15px}.win .strip svg{position:absolute;inset:0;width:100%;height:100%}.win .strip path{fill:none;stroke:var(--line);stroke-width:4}.win .strip span{position:absolute;bottom:9px;white-space:nowrap}
+.win article{background:var(--sheet);padding:clamp(24px,4vw,56px);border-radius:0 16px 0 0;margin-top:12px;min-height:430px}.win article h3{font-size:clamp(30px,4vw,50px);line-height:1;letter-spacing:-.035em}.win article p{margin-top:16px}.win aside{padding:26px 22px;display:flex;flex-direction:column;gap:14px}.win aside .small{display:flex;gap:9px;align-items:center}.win aside .small i{width:12px;height:12px;border-radius:50%;background:var(--line)}#wave{width:100%;height:70px;overflow:visible}#wave path{stroke-width:7}#ans{flex:1;min-height:5.500em}#qs{display:grid;gap:8px}#qs button{min-height:44px;text-align:start;padding:8px 18px;border-radius:22px;background:var(--soft);font-weight:600;line-height:1.25}#qs button:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:800px){.win{grid-template-columns:minmax(0,1fr)}.win article{min-height:0;border-radius:0}}
+</style>
+<section id="ask" class="flip" data-tab="Ask"><div class="in">
+<div class="two"><h2>Ask the page instead of reading all of it</h2><p class="lead">Ask sits beside the page and shows which tabs it reads before you send anything. The answers come from a model on your own Mac, through Ollama.</p></div>
+<div class="win"><div class="strip"><svg aria-hidden="true"><path d="M0 48H16C28 48 24 8 38 8H206C220 8 216 48 228 48H3000"/></svg><span style="left:46px;font-weight:700">Cabins in Telemark</span><span style="left:250px">Meeting notes</span></div>
+<article><h3>Cabins in Telemark</h3><p>Solbu sleeps four and costs NOK 1,200 a night. It is a ten minute walk from the road.</p><p>Fjellstua sleeps eight and costs NOK 2,400. You can drive all the way in winter.</p><p>Both have firewood included.</p></article>
+<aside><h3>Ask about this page</h3><p class="small"><i></i>Reads Cabins in Telemark</p><svg id="wave" viewBox="0 0 280 70" aria-hidden="true"><path class="s"/></svg><p id="ans" aria-live="polite">Pick a question below.</p><div id="qs"></div></aside></div>
+<p class="small" style="margin-top:14px">A sample page with sample answers. The cabins are made up.</p>
+</div></section>
+
+<style>
+#shelf{position:relative;height:330px;margin:20px calc(-1*var(--gut)) 0;overflow:hidden}#shelf svg{position:absolute;inset:0;width:100%;height:100%}#shelf path{stroke-width:14}@media(max-width:620px){#shelf path{stroke-width:9}}
+.wd{position:absolute;bottom:64px;width:168px;height:168px;border-radius:24px;background:var(--sheet);padding:18px;display:flex;flex-direction:column;justify-content:space-between;line-height:1.3;font-size:16px;transition:left .38s var(--glide),opacity .22s,transform .22s}.wd.off{opacity:0;transform:scale(.7)}.wd.new{animation:land .32s cubic-bezier(.5,0,.9,.6)}@keyframes land{from{transform:translateY(-300px)}}.wd b{font-size:50px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.wd label{display:flex;gap:9px;align-items:center;min-height:32px}.wd input{width:20px;height:20px;accent-color:var(--line);flex:none}.wd svg{position:static!important;height:64px!important}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:72px}.more div{border-top:4px solid var(--line);padding-top:16px}.more p{margin-top:8px}@media(max-width:800px){.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="widgets" data-tab="Widgets"><div class="in" style="max-width:none">
+<div class="in two"><h2>Tell your AI what the start page is missing</h2><p class="lead">Connect Claude or Codex once, and it can build widgets straight onto your start page. It can add, change and remove widgets, and nothing else. Ask for one:</p></div>
+<div class="in"><div class="row" id="wants"></div></div>
+<div id="shelf"><svg aria-hidden="true"><path class="s"/></svg></div>
+<div class="in more"><div><h3>The same engine as Chrome</h3><p>Linje is built on Chromium, so pages look the way you're used to.</p></div><div><h3>One key to go anywhere</h3><p>Cmd+T opens a bar that finds open tabs and pages you've visited, and searches the web for the rest.</p></div><div><h3>Tabs where you want them</h3><p>Keep them on top or down the side. The line follows, by day and by night.</p></div></div>
+</div></section>
+
+<style>
+#get{padding-bottom:36px;min-height:calc(100svh - 52px);display:flex}#get>.in{width:100%;display:flex;flex-direction:column;justify-content:space-between}.dmg{background:var(--bg);color:var(--ink);--line:light-dark(var(--l),var(--n));border-radius:20px;overflow:hidden}.dmg svg{display:block;width:100%;height:auto}.dmg text{font:600 18px "Familjen Grotesk",sans-serif;fill:var(--ink)}.dmg .app{animation:none}.dmg:hover .app{transform:translateX(26px)}.dmg .app{transition:transform .38s var(--glide)}#get .two{align-items:center}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;margin-top:clamp(64px,8vw,110px);font-size:16px}footer a{display:inline-block;padding-block:10px;text-underline-offset:4px}footer p{padding-block:10px}
+</style>
+<section id="get" class="flip" data-tab="Get it"><div class="in">
+<div class="two"><div><h2 id="gh">Not ready to download just yet</h2><p class="lead" id="gp">The Mac app is still being finished. When it's ready, you'll find the download right here.</p><div class="row"><a class="pill go" id="gb" href="https://williambgronsberg.no/">See what else I'm making</a></div></div>
+<div class="dmg"><svg viewBox="0 0 660 400" role="img" aria-label="The install window: drag Linje along the line into Applications"><path class="s" stroke-width="12" d="M-20 190H190C330 190 360 90 305 90C255 90 290 190 400 190H700"/><g class="app"><rect x="90" y="130" width="120" height="120" rx="27" fill="var(--ink)"/><path class="s" stroke-width="12" style="stroke-linecap:butt;stroke:light-dark(var(--n),var(--l))" d="M90 216H108C120 216 118 180 132 180H168C182 180 180 216 192 216H210"/><circle cx="150" cy="157" r="8.500" fill="var(--bg)"/></g><g transform="translate(440 130)"><path d="M0 20Q0 6 14 6H44L58 20H106Q120 20 120 34V106Q120 120 106 120H14Q0 120 0 106Z" fill="var(--ink)"/><path d="M42 86L60 50L78 86M48 74H72" fill="none" stroke="var(--bg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="150" y="290" text-anchor="middle">Linje</text><text x="500" y="290" text-anchor="middle">Applications</text></svg></div></div>
+<footer><p>Linje is Norwegian for line.</p><a href="https://williambgronsberg.no/">Made in Telemark by William Berge Grønsberg</a></footer>
+</div></section>
+</main>
+
+<script>{
+/* When the Mac app is ready, put the link to the .dmg between the quotes. The buttons and the text change by themselves. */
+const DOWNLOAD='';
+
+const $=i=>document.getElementById(i),R=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)');
+if(DOWNLOAD){$('gh').textContent='Drag it down the line';$('gp').textContent='Open the file, drag Linje to Applications, and pick a color for home.';$('gb').textContent='Download for Mac';$('gb').href=DOWNLOAD;$('cta').textContent='Get Linje for Mac'}
+
+/* colors */
+const SP=[['rips','Rips','Red currant','M0 60H60C70 60 70 20 82 20H128C140 20 140 60 150 60H210'],['smor','Smør','Butter','M0 60C30 0 50 0 70 60S120 120 140 60S180 0 210 60'],['fjord','Fjord','Fjord, the same in both','M0 60H70L95 90L145 20V60H210'],['mynte','Mynte','Mint','M0 60H80C150 60 150 5 115 5S70 60 140 60H210'],['syrin','Syrin','Lilac','M0 85H50V60H100V35H150V10H210']];
+document.querySelector('.dots').innerHTML=SP.map(([k,n])=>`<button data-go="${k}" aria-label="${n}" title="${n}"><i data-space="${k}"></i></button>`).join('');
+$('fields').innerHTML=SP.map(([k,n,en,d])=>`<button data-go="${k}" data-space="${k}"><b>${n}</b><small>${en}</small><svg viewBox="0 0 210 110" aria-hidden="true"><path d="${d}"/></svg></button>`).join('');
+const goes=[...document.querySelectorAll('[data-go]')],mark=()=>goes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===R.dataset.space));
+const paint=(k,e)=>{const set=()=>{R.dataset.space=k;mark()};try{localStorage.linjeSpace=k}catch{}
+ if(!document.startViewTransition||still.matches||k===R.dataset.space)return set();
+ const r=e.currentTarget.getBoundingClientRect(),x=e.clientX||r.x+r.width/2,y=e.clientY||r.y+r.height/2;
+ document.startViewTransition(set).ready.then(()=>R.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${Math.hypot(innerWidth,innerHeight)}px at ${x}px ${y}px)`]},{duration:520,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})};
+try{if(SP.some(s=>s[0]===localStorage.linjeSpace))R.dataset.space=localStorage.linjeSpace}catch{}
+goes.forEach(b=>b.onclick=e=>paint(b.dataset.go,e));mark();
+
+/* the menu is a tab bar, and the line bends round the section you are in */
+const IC=['<path d="M1 14h3c3 0 2-8 5-8h2c3 0 2 8 5 8h3"/>','<path d="M2 10h3l3-6 4 12 3-6h3"/>','<path d="M3 16h14V8l-7-5-7 5z"/>','<path d="M2 11c2-7 4-7 5.300 0s3.400 7 5.400 0 3.300-7 5.300 0"/>','<path d="M3 3h6v6H3zM11 11h6v6h-6zM11 3h6v6h-6zM3 11h6v6H3z"/>','<path d="M10 3v10M5 9l5 5 5-5M3 17h14"/>'];
+const secs=[...document.querySelectorAll('[data-tab]')],nav=document.querySelector('#bar nav');
+nav.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><svg viewBox="0 0 20 20" aria-hidden="true">${IC[i]}</svg><span>${s.dataset.tab}</span></a>`).join('');
+const tabs=[...nav.children];let on=-1,E=null,raf=0,hold=0;
+const curve=(l,r,w)=>{const b=50,y=8,c=12;return`M0 ${b}H${(l-4).toFixed(1)}C${l+c*.6} ${b} ${l+c*.2} ${y} ${l+c+4} ${y}H${(r-c-4).toFixed(1)}C${r-c*.2} ${y} ${r-c*.6} ${b} ${r+4} ${b}H${w}`};
+const rail=jump=>{const w=$('bar').clientWidth,q=tabs[on].getBoundingClientRect(),to={l:q.left,r:q.right};cancelAnimationFrame(raf);
+ const set=()=>$('rail').querySelectorAll('path').forEach(p=>p.setAttribute('d',curve(E.l,E.r,w)));if(!E||jump||still.matches){E=to;return set()}
+ const A={...E},s=performance.now(),right=to.l>A.l,ez=k=>{k=Math.min(1,Math.max(0,k));return 1-(1-k)**3*(1-2.2*k*(1-k))};
+ const step=n=>{const k=(n-s)/380,f=ez(k*1.45),g=ez((k-.2)*1.25);E={l:A.l+(to.l-A.l)*(right?g:f),r:A.r+(to.r-A.r)*(right?f:g)};if(k<1)raf=requestAnimationFrame(step);else E=to;set()};raf=requestAnimationFrame(step)};
+const open=i=>{if(i===on)return;on=i;tabs.forEach((t,j)=>{t.classList.toggle('on',j===i);j===i?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});rail()};
+const spy=()=>{if(performance.now()<hold)return;const m=innerHeight*.4;let i=0;secs.forEach((s,j)=>{if(s.getBoundingClientRect().top<=m)i=j});if(scrollY+innerHeight>=R.scrollHeight-4)i=secs.length-1;open(i)};
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const i=secs.findIndex(s=>'#'+s.id===a.getAttribute('href'));if(i<0)return;hold=performance.now()+900;open(i);$('rail').classList.remove('busy');void $('rail').getBoundingClientRect();$('rail').classList.add('busy');setTimeout(spy,950)}));
+addEventListener('scroll',spy,{passive:true});spy();const barRO=new ResizeObserver(()=>rail(true));barRO.observe($('bar'));document.fonts?.ready.then(()=>rail(true));
+
+/* the line and its shapes */
+const poly=P=>u=>{let L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const s=u*L.at(-1);let i=1;while(i<P.length-1&&L[i]<s)i++;const k=(s-L[i-1])/(L[i]-L[i-1]);return[P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k]};
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},chk=poly([[0,120],[400,120],[470,200],[620,30]]);
+const SH={'Page is ready':[u=>[1000*u,120],'Flat. Nothing needs you.'],'New tab':[u=>[1000*u,120-90*(sm(.3,.38,u)-sm(.62,.7,u))],'It rises into a tab. Something new is open, and it is in front.'],Loading:[(u,t)=>{const p=(t*.55)%1.3-.15;return[1000*u,120-90*Math.exp(-(((u-p)/.05)**2))]},'A bump runs from left to right. The page is on its way.'],Thinking:[(u,t)=>[1000*u,120+72*Math.sin(u*19-t*5)*Math.sin(Math.PI*u)],'A slow wave. Ask is reading and writing you an answer.'],Done:[u=>chk(u),'It turns into a check mark, then goes flat again.'],Broken:[u=>u<.5?[900*u,120+85*(u*2)**9]:[1000-900*(1-u),120+85*((1-u)*2)**9],"The line snaps. The page didn't open, and Linje says why in one sentence."]};
+const N=161;let cur='Thinking',from=null,t0=0;const pts=(n,t)=>Array.from({length:N},(_,i)=>SH[n][0](i/(N-1),t));let shown=pts(cur,0);
+const put=()=>$('live').setAttribute('d',shown.map((p,i)=>(i===0||(i===(N+1)/2&&p[0]-shown[i-1][0]>25)?'M':'L')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(''));
+$('shapes').innerHTML=Object.keys(SH).map(k=>`<button class="pill" aria-pressed="${k===cur}">${k}</button>`).join('');$('say').textContent=SH[cur][1];put();
+[...$('shapes').children].forEach(b=>b.onclick=()=>{from=shown;t0=performance.now();cur=b.textContent;$('say').textContent=SH[cur][1];[...$('shapes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(still.matches){shown=pts(cur,.9);put()}});
+
+/* ask */
+const wave=$('wave').firstElementChild;let wa=0,thinking=false,job=0;const drawWave=t=>wave.setAttribute('d','M'+Array.from({length:57},(_,i)=>i*5+' '+(35+wa*24*Math.sin(i*.32-t*6)*Math.sin(Math.PI*i/56)).toFixed(1)).join('L'));drawWave(0);
+const QA=[['Which one is cheapest?','Solbu, at NOK 1,200 a night. It sleeps four.'],['Can I drive there in winter?','To Fjellstua, yes, all the way. Solbu is a ten minute walk from the road.'],['Six of us are going. Which one?','Fjellstua. It sleeps eight and costs NOK 2,400 a night, so NOK 400 each.']];
+$('qs').innerHTML=QA.map(([q])=>`<button>${q}</button>`).join('');
+[...$('qs').children].forEach((b,i)=>b.onclick=()=>{const me=++job,w=QA[i][1].split(' ');if(still.matches)return void($('ans').textContent=QA[i][1]);thinking=true;$('ans').textContent='Reading the page…';let n=0;const say=()=>{if(me!==job)return;$('ans').textContent=w.slice(0,++n).join(' ');if(n<w.length)setTimeout(say,70);else thinking=false};setTimeout(say,900)});
+
+let seeLine=false;const lineIO=new IntersectionObserver(e=>seeLine=e[0].isIntersecting);lineIO.observe($('live').ownerSVGElement);
+const loop=n=>{if(!still.matches){const t=n/1000;if(seeLine){const to=pts(cur,t);let k=from?Math.min(1,(n-t0)/420):1;k=1-(1-k)**3;shown=from&&k<1?to.map((p,i)=>[from[i][0]+(p[0]-from[i][0])*k,from[i][1]+(p[1]-from[i][1])*k]):to;put()}if(thinking||wa>.01){wa+=((thinking?1:0)-wa)*.08;drawWave(t)}}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+
+/* widgets land on the line */
+const now=new Date(),pad=n=>String(n).padStart(2,'0'),day=(m,d)=>{const y=now.getFullYear(),t=new Date(y,now.getMonth(),now.getDate());let x=new Date(y,m,d);if(x<t)x=new Date(y+1,m,d);return Math.round((x-t)/864e5)};
+const WD={clock:['A clock',()=>`<b>${pad(new Date().getHours())}:${pad(new Date().getMinutes())}</b><span>${now.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}</span>`],list:["Today's list",()=>['Water the plants','Call Grandma','Run 5 km'].map((x,i)=>`<label><input type="checkbox" id="td${i}" ${i?'':'checked'}>${x}</label>`).join('')],may:['Days to 17 May',()=>{const n=day(4,17);return`<b>${n}</b><span>${n===1?'day':'days'} to 17 May</span>`}],water:['Glasses of water',()=>'<b data-n>0</b><button class="pill" style="min-height:44px">One more</button>'],note:['A sticky note',()=>'<span style="font-size:23px;font-weight:700;line-height:1.1;letter-spacing:-.02em">Buy firewood before Friday</span><span>Pinned</span>']};
+const shelf=$('shelf'),sp=shelf.querySelector('path');let ws=[];
+const flat=(x=0,d=0)=>{const w=shelf.clientWidth,y=shelf.clientHeight-57;sp.setAttribute('d',d?`M0 ${y}H${x-150}C${x-70} ${y} ${x-70} ${y+d} ${x} ${y+d}S${x+70} ${y} ${x+150} ${y}H${w}`:`M0 ${y}H${w}`)};
+const place=()=>{const w=shelf.clientWidth,max=Math.max(1,Math.min(5,Math.floor((w-24)/180)));while(ws.length>max){const o=ws.shift();o.classList.add('off');setTimeout(()=>o.remove(),240)}const s=(w-ws.length*180+12)/2;ws.forEach((e,i)=>e.style.left=s+i*180+'px');[...$('wants').children].forEach(b=>b.setAttribute('aria-pressed',ws.some(e=>e.dataset.k===b.dataset.k)))};
+const add=(k,quiet)=>{const e=document.createElement('div');e.className='wd'+(quiet?'':' new');e.dataset.k=k;e.innerHTML=WD[k][1]();shelf.append(e);ws.push(e);const c=e.querySelector('[data-n]');if(c)e.querySelector('button').onclick=()=>c.textContent=+c.textContent+1;place();
+ if(quiet||still.matches)return;const x=parseFloat(e.style.left)+84,s=performance.now()+300,go=n=>{const t=(n-s)/520;if(t<0)return requestAnimationFrame(go);if(t>=1){ws.forEach(o=>o.style.translate='');return flat()}const d=30*Math.sin(t*Math.PI*2.5)*(1-t)**2;flat(x,d);e.style.translate=`0 ${d}px`;requestAnimationFrame(go)};requestAnimationFrame(go)};
+$('wants').innerHTML=Object.entries(WD).map(([k,[n]])=>`<button class="pill" data-k="${k}">${n}</button>`).join('');
+[...$('wants').children].forEach(b=>b.onclick=()=>{const old=ws.find(e=>e.dataset.k===b.dataset.k);if(old){ws=ws.filter(e=>e!==old);old.classList.add('off');setTimeout(()=>old.remove(),240);place()}else add(b.dataset.k)});
+add('clock',1);add('list',1);if(shelf.clientWidth>620)add('may',1);flat();const shelfRO=new ResizeObserver(()=>{place();flat()});shelfRO.observe(shelf);
+}</script>
+</body>
+</html>
